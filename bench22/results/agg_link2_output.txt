@@ -1,0 +1,41 @@
+objects: 22; errors in pairs: 0
+
+=== mode real: 480 pairs
+  window A: n=169 loose=0.11 tight=0.02 er<=0.3 any=0.33 valid_roots median=1 none_valid=0.30
+  window B: n=165 loose=0.12 tight=0.03 er<=0.3 any=0.36 valid_roots median=1 none_valid=0.23
+  window C: n=146 loose=0.16 tight=0.03 er<=0.3 any=0.36 valid_roots median=1 none_valid=0.27
+  K10a object retention (>=50% of A+B pairs loose-recovered): 0/22
+   per object: 1566:0.00 66391:0.12 1620:0.06 29075:0.19 1685:0.12 99942:0.06 3122:0.00 4660:0.12 101955:0.12 65803:0.06 1998KY26:0.08 367943:0.00 2062:0.31 3200:0.12 1862:0.06 4179:0.19 2101:0.25 1036:0.06 162173:0.31 25143:0.06 6489:0.19 54509:0.00
+  K10b selection among recovered A+B pairs: 0.97 (n=37); pooled recovery A+B=0.111
+  link2 time per pair: mean=91 ms; matched roots median=9; real roots median=5
+  (exploratory) object retention with er<=0.3 (position only): 4/22
+
+=== mode lin_ss: 480 pairs
+  window A: n=168 loose=0.39 tight=0.14 er<=0.3 any=0.70 valid_roots median=1 none_valid=0.17
+  window B: n=168 loose=0.40 tight=0.13 er<=0.3 any=0.65 valid_roots median=1 none_valid=0.12
+  window C: n=144 loose=0.45 tight=0.17 er<=0.3 any=0.70 valid_roots median=1 none_valid=0.10
+  K10a object retention (>=50% of A+B pairs loose-recovered): 6/21
+   per object: 1566:0.31 66391:0.38 1620:0.44 29075:0.06 1685:0.06 99942:0.44 3122:0.81 4660:0.38 101955:0.94 65803:0.56 1998KY26:0.31 367943:0.38 2062:0.56 3200:0.44 1862:0.56 4179:0.25 2101:NA 1036:0.06 162173:0.50 25143:0.38 6489:0.25 54509:0.25
+  K10b selection among recovered A+B pairs: 0.99 (n=133); pooled recovery A+B=0.396
+  link2 time per pair: mean=92 ms; matched roots median=9; real roots median=7
+  (exploratory) object retention with er<=0.3 (position only): 17/21
+
+=== mode quad_ss: 480 pairs
+  window A: n=168 loose=0.42 tight=0.15 er<=0.3 any=0.71 valid_roots median=1 none_valid=0.15
+  window B: n=168 loose=0.40 tight=0.15 er<=0.3 any=0.64 valid_roots median=1 none_valid=0.13
+  window C: n=144 loose=0.46 tight=0.17 er<=0.3 any=0.70 valid_roots median=1 none_valid=0.10
+  K10a object retention (>=50% of A+B pairs loose-recovered): 8/21
+   per object: 1566:0.44 66391:0.50 1620:0.50 29075:0.06 1685:0.06 99942:0.44 3122:0.75 4660:0.38 101955:0.88 65803:0.56 1998KY26:0.31 367943:0.44 2062:0.62 3200:0.44 1862:0.56 4179:0.25 2101:NA 1036:0.06 162173:0.50 25143:0.38 6489:0.25 54509:0.19
+  K10b selection among recovered A+B pairs: 0.99 (n=137); pooled recovery A+B=0.408
+  link2 time per pair: mean=92 ms; matched roots median=9; real roots median=7
+  (exploratory) object retention with er<=0.3 (position only): 16/21
+
+=== mode perfect: 480 pairs
+  window A: n=169 loose=0.96 tight=0.95 er<=0.3 any=0.97 valid_roots median=2 none_valid=0.02
+  window B: n=165 loose=0.93 tight=0.87 er<=0.3 any=0.94 valid_roots median=2 none_valid=0.05
+  window C: n=146 loose=0.96 tight=0.91 er<=0.3 any=0.96 valid_roots median=2 none_valid=0.04
+  K10a object retention (>=50% of A+B pairs loose-recovered): 22/22
+   per object: 1566:1.00 66391:1.00 1620:1.00 29075:1.00 1685:1.00 99942:1.00 3122:1.00 4660:1.00 101955:0.94 65803:1.00 1998KY26:0.58 367943:0.57 2062:1.00 3200:1.00 1862:1.00 4179:1.00 2101:1.00 1036:0.94 162173:1.00 25143:0.94 6489:1.00 54509:0.81
+  K10b selection among recovered A+B pairs: 1.00 (n=317); pooled recovery A+B=0.949
+  link2 time per pair: mean=91 ms; matched roots median=9; real roots median=7
+  (exploratory) object retention with er<=0.3 (position only): 22/22
