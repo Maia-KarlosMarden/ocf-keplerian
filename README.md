@@ -31,6 +31,8 @@ where `G' ≡ ω²r³/M` is the *instantaneous gravitational coupling* — not a
 | Scaling | O(N_c × N_obs) |
 | Timeline compression | 3× vs traditional (30 vs 90 days) |
 
+> **Update (November 2026).** The performance figures in this table come from a synthetic two-body benchmark. A test on 22 real near-Earth asteroids (`bench22/`) supports only a narrower claim: OCF-LOS V2 matches a two-body chi^2 control at about 0.15 of the cost, and the 3x faster convergence and 90-day baseline claims are not supported.
+
 > **Scope.** This is a proof-of-concept implementation validating the method in the ideal two-body regime. Perturbation modelling, real observational data (MPC), and statistical benchmarking across asteroid populations are required for operational deployment — see §10 of the paper.
 
 ---

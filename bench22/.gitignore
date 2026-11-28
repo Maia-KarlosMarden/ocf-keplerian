@@ -1,0 +1,5 @@
+.venv/
+rerun/
+__pycache__/
+*.pyc
+raw/*.rwo

@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+astropy>=6.0
+jplephem>=2.20
+de421
+mpc_obscodes
+mpmath>=1.3
+pytest

@@ -1,0 +1,28 @@
+K6b ok 22 of 22 []
+== reference glob
+chi2     kept 22/22  CA 11/11  nonCA 11/11  med spearman 1.00  med rank 1.0
+chi2_2b  kept 16/22  CA 5/11  nonCA 11/11  med spearman 1.00  med rank 1.5
+V1       kept 16/22  CA 5/11  nonCA 11/11  med spearman 0.54  med rank 1.5
+V2       kept 16/22  CA 5/11  nonCA 11/11  med spearman 0.85  med rank 1.0
+V3       kept 21/22  CA 10/11  nonCA 11/11  med spearman 0.95  med rank 1.0
+== reference app
+chi2     kept 22/22  CA 11/11  nonCA 11/11  med spearman 1.00  med rank 1.0
+chi2_2b  kept 16/22  CA 5/11  nonCA 11/11  med spearman 1.00  med rank 1.5
+V1       kept 16/22  CA 5/11  nonCA 11/11  med spearman 0.54  med rank 1.5
+V2       kept 16/22  CA 5/11  nonCA 11/11  med spearman 0.85  med rank 1.0
+V3       kept 22/22  CA 11/11  nonCA 11/11  med spearman 0.95  med rank 1.0
+cpu med {'chi2': 19.8, 'chi2_2b': 17.6, 'V1': 2.3, 'V2': 2.9, 'V3': 30.8}
+V2/chi2 cpu ratio: ratio of medians 0.147 median of ratios 0.161
+V3/chi2 median of ratios 1.58
+n close approach 11
+chi2 glob failures []
+V2 glob failures [('1566', 76), ('66391', 152), ('54509', 228), ('1998KY26', 301), ('101955', 222), ('367943', 198)]
+chi2_2b glob failures [('1566', 33), ('66391', 225), ('54509', 234), ('1998KY26', 304), ('101955', 226), ('367943', 192)]
+K7b ok 22 of 22 []
+chi2     T95 reached 21/22 median 5.0  <=20d 19  lost ref 1
+chi2_2b  T95 reached 18/22 median 5.0  <=20d 18  lost ref 19
+V1       T95 reached 19/22 median 5.0  <=20d 18  lost ref 13
+V2       T95 reached 18/22 median 5.0  <=20d 18  lost ref 14
+V3       T95 reached 21/22 median 5.0  <=20d 19  lost ref 2
+V2 T95 ratio chi2/method: median 1.0 n 18  faster than chi2 in 0 slower 0
+V3 T95 ratio chi2/method: median 1.0 n 21  faster than chi2 in 0 slower 0

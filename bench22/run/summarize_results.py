@@ -1,0 +1,38 @@
+"""Recompute the headline numbers of the papers from the shipped result files (no raw data, no ephemeris needed) and compare with the published values.
+Usage: python summarize_results.py   (from bench22/run). Exit code 1 if any check fails."""
+import json, os, sys
+import numpy as np
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
+L = lambda f: json.load(open(os.path.join(R, f)))
+checks = []
+def chk(name, got, want, tol=0.0005):
+    ok = abs(got-want) <= tol; checks.append(ok); print(f"{'OK  ' if ok else 'FAIL'} {name}: got {got:.3f}, expected {want}")
+
+b = L('bench_full_all.json'); okb = [v for v in b.values() if v.get('status') == 'ok']
+for m, w in (('chi2', 22), ('chi2_2b', 16), ('V1', 16), ('V2', 16), ('V3', 21)):
+    chk(f'K6b kept (global reference) {m}', sum(v['results']['glob'][m]['kept'] for v in okb), w)
+chk('K6b V2/chi2 CPU ratio of medians', float(np.median([v['cpu_s']['V2'] for v in okb])/np.median([v['cpu_s']['chi2'] for v in okb])), 0.15, 0.006)
+
+k9 = L('bench_kint_all.json'); chk('K9 kept (kappa=1e-3)', sum(v['results']['0.001']['kept'] for v in k9.values() if v.get('status') == 'ok'), 9)
+ks = L('bench_kint_ss_all.json'); chk('K9ss kept', sum(v['results']['0.001']['kept'] for v in ks.values() if v.get('status') == 'ok'), 14)
+
+d = L('bench_link2_all.json')
+def link(mode):
+    P = [p for v in d.values() for p in v['pairs'] if p['mode'] == mode and 'error' not in p and p['window'] in 'AB']
+    kept = tot = 0
+    for v in d.values():
+        q = [p for p in v['pairs'] if p['mode'] == mode and 'error' not in p and p['window'] in 'AB']
+        if q: tot += 1; kept += np.mean([p['rec_loose'] for p in q]) >= 0.5
+    return float(np.mean([p['rec_loose'] for p in P])), kept
+for mode, (pool, kept) in {'real': (0.111, 0), 'lin_ss': (0.396, 6), 'quad_ss': (0.408, 8), 'perfect': (0.949, 22)}.items():
+    g = link(mode); chk(f'K10 {mode} pooled recovery A+B', g[0], pool); chk(f'K10 {mode} objects retained', g[1], kept)
+
+dc = L('bench_link2dc_all.json'); bef = aft = n = kb = ka = 0
+for v in dc.values():
+    p = [x for x in v.get('pairs', []) if 'error' not in x]
+    if not p: continue
+    n += len(p); bef += sum(x['rec_before'] for x in p); aft += sum(x['rec_after'] for x in p)
+    kb += np.mean([x['rec_before'] for x in p]) >= .5; ka += np.mean([x['rec_after'] for x in p]) >= .5
+chk('K10d pooled recovery before', bef/n, 0.396); chk('K10d pooled recovery after', aft/n, 0.509)
+chk('K10d objects retained before', kb, 6); chk('K10d objects retained after', ka, 12)
+print(f"\n{sum(checks)}/{len(checks)} checks passed"); sys.exit(0 if all(checks) else 1)

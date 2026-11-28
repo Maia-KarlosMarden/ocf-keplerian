@@ -1,0 +1,8 @@
+astropy==8.0.3
+de421==2008.1
+jplephem==1.2
+mpc_obscodes==2026.11.13
+mpmath==1.4.1
+numpy==2.5.3
+pytest==9.1.1
+scipy==1.18.1
