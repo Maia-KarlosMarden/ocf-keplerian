@@ -1,5 +1,6 @@
-import json, numpy as np, sys
-d = json.load(open('bench_link2_all.json'))
+import json, os, numpy as np, sys
+f = 'bench_link2_all.json'; f = f if os.path.exists(f) else os.path.join('..', 'results', f)
+d = json.load(open(f))
 MODES = ['real', 'lin_ss', 'quad_ss', 'perfect']
 def ok(p): return 'error' not in p
 print(f"objects: {len(d)}; errors in pairs: {sum(not ok(p) for v in d.values() for p in v['pairs'])}")

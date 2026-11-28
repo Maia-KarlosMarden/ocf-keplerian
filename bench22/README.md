@@ -10,6 +10,18 @@ Author: Karlos Marden Maia, Independent Researcher.
 - Link2 (Gronchi, Bau, Maro 2015) is implemented in `run/link2.py`; with exact attributables it recovers the reference in 95% of tracklet pairs, with real tracklets 40% (single-site) and 51% after a two-body refinement.
 - The registered tracklets mixed observatories in 47% of clusters; see the papers for the consequences (K9 9/22 -> K9ss 14/22).
 
+## Quick start for third parties
+```bash
+cd bench22
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt            # tested versions: requirements-tested.txt (Python 3.13)
+./smoke_test.sh                            # a few minutes; no raw data needed for the first checks
+```
+1. `smoke_test.sh` runs the Link2 synthetic validation (`run/test_link2.py`), then recomputes every headline number of the papers from the shipped `results/*.json` (`run/summarize_results.py`, 20 checks), and the two aggregate scripts. If the raw data are present it also runs K10 on one object.
+2. To rerun the experiments: `python run/fetch_data.py` (downloads the 22 ESA NEOCC `.rwo` files into `raw/` and compares them with `raw/SHA256SUMS`), then `./run_all.sh`. It works in a scratch copy `rerun/`, so `results/` is never overwritten. Expect hours of CPU on two cores (Duende alone took 28 min in K6b). `NAMES="2101 1566" ./run_all.sh` restricts the run to some objects.
+3. **Data snapshot.** The papers used ESA files downloaded in November 2026. ESA updates them as observations arrive; `fetch_data.py` tells you which files differ from the snapshot, and the numbers then change slightly. The scripts are deterministic given the files (seeded ensembles), up to floating-point differences between library versions. `fetch_data.py` was written from ESA's published URL pattern and has **not** been run against the live server by its author.
+4. Conventions: scripts are flat and must be run from `run/` (they read `elements.json`, `refs_all.json` and `../raw/<designation>.rwo`); `RESF=<file>` sets the output file; `NPAIR` and `NCAND` shrink K10 and K9 for quick tests.
+
 ## Layout
 - `run/` scripts (flat imports; run from inside this directory). `run/elements.json`, `run/truth.json`, `run/refs_all.json` are inputs.
 - `results/` every result JSON and the printed aggregates (`agg_full_output.txt`, `agg_link2_output.txt`).
@@ -36,3 +48,6 @@ Python 3.11+, numpy, scipy, astropy, jplephem, de421, mpc_obscodes, mpmath (Link
 
 ## Known limits
 Radar enters references only; scoring set thinned to 300 observations; 12 JPL perturbers and same-night weighting not modelled; the 22 objects were supplied, not drawn blind; Link2 lacks the Delta a,l chi^2 gate; no false-pair or multi-arc linkage test; no comparison with Link3, digest2 or HelioLinC. CPU ratios come from unvectorised Python.
+
+## What was tested before release
+In a clean virtual environment (Python 3.13, `requirements.txt`): `smoke_test.sh` passes (20 of 20 headline checks, Link2 synthetic recovery, both aggregate scripts, K10 on object 1566 with ESA files present). With object 2101 alone, `refs.py`, `bench_kint.py`, `bench_kint_ss.py`, `bench_link2.py` and `bench_link2dc.py` ran end to end through `run_all.sh`'s scratch-copy mechanism; `bench_full.py` started correctly but was stopped for time, and `conv_full.py` was not run in that test. The full reproduction of every number from raw data (hours) has not been repeated in the release package.

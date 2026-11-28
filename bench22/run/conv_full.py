@@ -77,7 +77,7 @@ def run(name, el, ref, N=500, cap=300, seed=7, log=print):
 
 if __name__ == '__main__':
     els = json.load(open('elements.json')); refs = {}
-    for f in ('refsA.json', 'refsB.json', 'refs.json'):
+    for f in ('refs_all.json', 'refsA.json', 'refsB.json', 'refs.json'):
         if os.path.exists(f): refs.update(json.load(open(f)))
     resf = os.environ.get('RESF', 'conv_full.json'); done = json.load(open(resf)) if os.path.exists(resf) else {}
     for nm in sys.argv[1:]:

@@ -1,10 +1,10 @@
-import json, numpy as np
+import json, os, numpy as np
+def P(f): return f if os.path.exists(f) else os.path.join('..', 'results', f)
 b = {}; c = {}
-import os
 for f in ('bench_full_all.json',):
-    if os.path.exists(f): b.update(json.load(open(f)))
+    if os.path.exists(P(f)): b.update(json.load(open(P(f))))
 for f in ('conv_full_all.json',):
-    try: c.update(json.load(open(f)))
+    try: c.update(json.load(open(P(f))))
     except FileNotFoundError: pass
 ok = [v for v in b.values() if v.get('status') == 'ok']; print('K6b ok', len(ok), 'of', len(b), [k for k, v in b.items() if v.get('status') != 'ok'])
 M = ['chi2', 'chi2_2b', 'V1', 'V2', 'V3']
