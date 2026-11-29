@@ -44,4 +44,14 @@ chk('K11 median downstream fit time (s)', float(np.median([r['t_fit'] for r in A
 chk('K11 fits ending within 2x of the reference chi2', sum(r['near'] for r in A2.rows), 156)
 chk('K11 objects with >=7 of 10 near-reference fits', sum(r['near'] >= 7 for r in A2.rows), 16)
 chk('K11 objects with >=1 near-reference fit', sum(r['near'] >= 1 for r in A2.rows), 20)
+
+# K11b: same-solution check (protocol: prereg_e2e_state.md)
+_st = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'results', 'e2e_state_all.json')))
+def _reach(r, tol=0.01):
+    return sum(1 for p, v in zip(r['pos_err_rel'], r['vel_err_rel']) if p == p and v == v and p <= tol and v <= tol)
+_k = [_reach(r) for r in _st.values() if r.get('status') == 'ok']
+chk('K11b fits reaching the reference solution (1%)', sum(_k), 160)
+chk('K11b objects with >=7 of 10 fits reaching it', sum(x >= 7 for x in _k), 16)
+chk('K11b objects with >=1 of 10 fits reaching it', sum(x >= 1 for x in _k), 20)
+chk('K11b refutation condition met (>=16 objects with >=1 of 10)', float(sum(x >= 1 for x in _k) >= 16), 1.0)
 print(f"\n{sum(checks)}/{len(checks)} checks passed"); sys.exit(0 if all(checks) else 1)
