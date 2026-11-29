@@ -15,5 +15,6 @@ each bench_kint_all.json  python bench_kint.py              # K9 (three model fl
 each bench_kint_ss_all.json python bench_kint_ss.py         # K9ss
 each bench_link2_all.json python bench_link2.py             # K10
 each bench_link2dc_all.json python bench_link2dc.py         # K10d
+each e2e_cost_all.json    python e2e_cost.py                # K11 (needs bench_full_all.json from K6b for the aggregate)
 echo "Done. New results are in $W/run/*.json; compare with $HERE/results/. To check them with the summary script:"
 echo "  mkdir -p $W/results && cp $W/run/*_all.json $W/results/ && (cd $W/run && python summarize_results.py)"

@@ -35,4 +35,13 @@ for v in dc.values():
     kb += np.mean([x['rec_before'] for x in p]) >= .5; ka += np.mean([x['rec_after'] for x in p]) >= .5
 chk('K10d pooled recovery before', bef/n, 0.396); chk('K10d pooled recovery after', aft/n, 0.509)
 chk('K10d objects retained before', kb, 6); chk('K10d objects retained after', ka, 12)
+
+import agg_e2e as A2
+chk('K11 median fraction of fitting all 500, V2 screen', float(np.median([r['V2'] for r in A2.rows])), 0.045, 0.002)
+chk('K11 same, two-body chi2 screen', float(np.median([r['two_body'] for r in A2.rows])), 0.053, 0.002)
+chk('K11 same, full chi2 screen', float(np.median([r['full'] for r in A2.rows])), 0.057, 0.002)
+chk('K11 median downstream fit time (s)', float(np.median([r['t_fit'] for r in A2.rows])), 3.76, 0.05)
+chk('K11 fits ending within 2x of the reference chi2', sum(r['near'] for r in A2.rows), 156)
+chk('K11 objects with >=7 of 10 near-reference fits', sum(r['near'] >= 7 for r in A2.rows), 16)
+chk('K11 objects with >=1 near-reference fit', sum(r['near'] >= 1 for r in A2.rows), 20)
 print(f"\n{sum(checks)}/{len(checks)} checks passed"); sys.exit(0 if all(checks) else 1)
