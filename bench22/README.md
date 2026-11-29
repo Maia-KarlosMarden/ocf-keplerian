@@ -8,6 +8,7 @@ Author: Karlos Marden Maia, Independent Researcher.
 - No faster convergence (speed ratio 1.0, 3 claimed), no added discrimination over the two-body control, and the relational anomaly screen is worse than the standard Marsden fit (11 of 16 against 14 of 16, two reversed signs).
 - V3 (full-force osculating invariants) keeps 21-22 of 22 including close approaches, at 1.56-1.75x the full chi^2 cost.
 - Link2 (Gronchi, Bau, Maro 2015) is implemented in `run/link2.py`; with exact attributables it recovers the reference in 95% of tracklet pairs, with real tracklets 40% (single-site) and 51% after a two-body refinement.
+- **K11 (end-to-end cost, exploratory, added after a review of an earlier draft; it weakens the practical case for V2).** Screening 500 candidates and fitting the top 22 costs 0.045 of fitting all 500 with V2, 0.053 with the two-body chi^2 control and 0.057 with the full chi^2 (median fit 3.8 s, 217 fits). The fits dominate, so the choice of screen moves the total by about one percentage point; the full chi^2 keeps the reference in 22 of 22 objects at that cut and V2 in 16. In 16 of 22 objects at least 7 of 10 random candidates also end the fit within 2x of the reference chi^2, so a random-selection baseline is still missing.
 - The registered tracklets mixed observatories in 47% of clusters; see the papers for the consequences (K9 9/22 -> K9ss 14/22).
 
 ## Quick start for third parties
@@ -17,7 +18,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt            # tested versions: requirements-tested.txt (Python 3.13)
 ./smoke_test.sh                            # a few minutes; no raw data needed for the first checks
 ```
-1. `smoke_test.sh` runs the Link2 synthetic validation (`run/test_link2.py`), then recomputes every headline number of the papers from the shipped `results/*.json` (`run/summarize_results.py`, 20 checks), and the two aggregate scripts. If the raw data are present it also runs K10 on one object.
+1. `smoke_test.sh` runs the Link2 synthetic validation (`run/test_link2.py`), then recomputes every headline number of the papers from the shipped `results/*.json` (`run/summarize_results.py`, 27 checks), and the two aggregate scripts. If the raw data are present it also runs K10 on one object.
 2. To rerun the experiments: `python run/fetch_data.py` (downloads the 22 ESA NEOCC `.rwo` files into `raw/` and compares them with `raw/SHA256SUMS`), then `./run_all.sh`. It works in a scratch copy `rerun/`, so `results/` is never overwritten. Expect hours of CPU on two cores (Duende alone took 28 min in K6b). `NAMES="2101 1566" ./run_all.sh` restricts the run to some objects.
 3. **Data snapshot.** The papers used ESA files downloaded in November 2026. ESA updates them as observations arrive; `fetch_data.py` tells you which files differ from the snapshot, and the numbers then change slightly. The scripts are deterministic given the files (seeded ensembles), up to floating-point differences between library versions. `fetch_data.py` was written from ESA's published URL pattern and has **not** been run against the live server by its author.
 4. Conventions: scripts are flat and must be run from `run/` (they read `elements.json`, `refs_all.json` and `../raw/<designation>.rwo`); `RESF=<file>` sets the output file; `NPAIR` and `NCAND` shrink K10 and K9 for quick tests.
@@ -40,6 +41,7 @@ pip install -r requirements.txt            # tested versions: requirements-teste
 | Link2 | `link2.py` (run it for the synthetic validation) | |
 | K10 | `bench_link2.py`, `agg_link2.py` | `bench_link2_all.json` |
 | K10d | `bench_link2dc.py` | `bench_link2dc_all.json` |
+| K11 | `e2e_cost.py`, `agg_e2e.py` | `e2e_cost_all.json`, `agg_e2e_output.txt` |
 
 Aggregates: `python agg_full.py`, `python agg_link2.py` (they read the merged JSON in the current directory, so copy the file from `results/`).
 
@@ -47,7 +49,7 @@ Aggregates: `python agg_full.py`, `python agg_link2.py` (they read the merged JS
 Python 3.11+, numpy, scipy, astropy, jplephem, de421, mpc_obscodes, mpmath (Link2). Scripts were run on two cores; K9 takes about 2 h CPU, K9ss about 45 min.
 
 ## Known limits
-Radar enters references only; scoring set thinned to 300 observations; 12 JPL perturbers and same-night weighting not modelled; the 22 objects were supplied, not drawn blind; Link2 lacks the Delta a,l chi^2 gate; no false-pair or multi-arc linkage test; no comparison with Link3, digest2 or HelioLinC. CPU ratios come from unvectorised Python.
+Radar enters references only; scoring set thinned to 300 observations; 12 JPL perturbers and same-night weighting not modelled; the 22 objects were supplied, not drawn blind; Link2 lacks the Delta a,l chi^2 gate; no false-pair or multi-arc linkage test; no comparison with Link3, digest2 or HelioLinC. CPU ratios come from unvectorised Python. K11 used 10 random candidates per object, the thinned scoring set and a 90 s limit per fit, and was designed after seeing the K6b results.
 
 ## What was tested before release
-In a clean virtual environment (Python 3.13, `requirements.txt`): `smoke_test.sh` passes (20 of 20 headline checks, Link2 synthetic recovery, both aggregate scripts, K10 on object 1566 with ESA files present). With object 2101 alone, `refs.py`, `bench_kint.py`, `bench_kint_ss.py`, `bench_link2.py` and `bench_link2dc.py` ran end to end through `run_all.sh`'s scratch-copy mechanism; `bench_full.py` started correctly but was stopped for time, and `conv_full.py` was not run in that test. The full reproduction of every number from raw data (hours) has not been repeated in the release package.
+In a clean virtual environment (Python 3.13, `requirements.txt`): `smoke_test.sh` passes (27 of 27 headline checks, Link2 synthetic recovery, both aggregate scripts, K10 on object 1566 with ESA files present). With object 2101 alone, `refs.py`, `bench_kint.py`, `bench_kint_ss.py`, `bench_link2.py` and `bench_link2dc.py` ran end to end through `run_all.sh`'s scratch-copy mechanism; `bench_full.py` started correctly but was stopped for time, and `conv_full.py` was not run in that test. The full reproduction of every number from raw data (hours) has not been repeated in the release package.
